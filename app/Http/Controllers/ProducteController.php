@@ -8,14 +8,14 @@ use Illuminate\Http\Request;
 
 class ProducteController extends Controller {
     public function index() {
-        $products = Producte::orderBy("nom")->get();
+        $products = Producte::with("categoria")->orderBy("nom")->get();
         $platforms = Plataforma::cases();
 
         return view("productes.index", compact("products", "platforms"));
     }
 
     public function perPlataforma(Plataforma $platform) {
-        $products = Producte::where("plataforma", $platform->value)->orderBy("nom")->get();
+        $products = Producte::with("categoria")->where("plataforma", $platform->value)->orderBy("nom")->get();
         $platforms = Plataforma::cases();
 
         return view("productes.index", compact("products", "platforms", "platform"));

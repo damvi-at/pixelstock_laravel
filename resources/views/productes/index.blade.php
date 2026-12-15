@@ -25,6 +25,7 @@
             <th>Nom</th>
             <th>Plataforma</th>
             <th>Preu</th>
+            <th>Categoria</th>
             <th></th>
         </tr>
         </thead>
@@ -35,13 +36,14 @@
                 <td>{{ $producte->nom }}</td>
                 <td>{{ $producte->plataforma->value }}</td>
                 <td>{{ number_format($producte->preu_venda,2) }} €</td>
+                <td>{{ $producte->categoria?->nom }}</td>
                 <td class="text-end">
                     {{-- <a href="{{ route('elements.show', $element) }}" class="btn btn-sm btn-outline-primary">Veure</a> --}}
                 </td>
             </tr>
         @empty
             <tr>
-                <td colspan="5" class="text-muted">No hi ha cap element.</td>
+                <td colspan="6" class="text-muted">No hi ha cap element.</td>
             </tr>
         @endforelse
         </tbody>
