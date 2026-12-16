@@ -8,6 +8,10 @@
         {{-- Botó opcional per crear-ne un de nou --}}
         {{-- <a href="{{ route('elements.create') }}" class="btn btn-success">Nou</a> --}}
     </div>
+
+    
+    <a href="{{ route('productes.create') }}" class="btn btn-primary text-white">Nou producte</a>
+
     <p>
         <a href="{{ route('productes.index') }}">Totes</a>
         @foreach ($platforms as $p)
