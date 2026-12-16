@@ -24,6 +24,7 @@
             <ul class="navbar-nav me-auto">
                 @if (Route::has('productes.index'))
                     <li class="nav-item"><a class="nav-link" href="{{ route('productes.index') }}">Productes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">Categories</a></li>
                 @endif
             </ul>
 
