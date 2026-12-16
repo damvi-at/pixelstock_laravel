@@ -7,6 +7,7 @@ use App\Models\Categoria;
 use App\Models\Producte;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Str;
 
 class ProducteController extends Controller {
     public function index() {
@@ -29,8 +30,15 @@ class ProducteController extends Controller {
     }
 
     public function store(Request $request) {
+        $request->merge(['sku' => Str::upper($request->sku)]);
+
         $validated = $request->validate([
-            'sku' => 'required|unique:productes|max:12',
+            'sku' => [
+                'required',
+                'unique:productes',
+                'max:12',
+                'regex:/^[A-Z]+-\d{4}$/' // match LETTERS-4DIGITS
+            ],
             'nom' => 'required',
             'plataforma' => ['required', Rule::enum(Plataforma::class)],
             'preu_venda' => 'required|numeric|min:0',
