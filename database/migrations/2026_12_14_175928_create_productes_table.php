@@ -12,7 +12,7 @@ return new class extends Migration {
     public function up(): void {
         Schema::create('productes', function (Blueprint $table) {
             $table->id();
-            $table->string('sku');
+            $table->string('sku', 12)->unique();
             $table->string('nom');
             $table->enum('plataforma', array_column(Plataforma::cases(), 'value'));
             $table->decimal('preu_venda', 8, 2);
